@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="在线画板与草稿本：画笔、荧光笔、形状、文字、图片、无限画布、多页管理，本地保存" />
+  <title>画板 - 网页工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
+  <script type="module" crossorigin src="/local-toolbox/assets/whiteboard-DpKgsKTg.js"></script>
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/rolldown-runtime-DAXXjFlN.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/preload-helper-CHq0b4Vy.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/whiteboard-B9ELQF1A.css">
+</head>
+<body class="shell-whiteboard">
+  <main class="wb-app">
+    <!-- ========== 顶部工具栏 ========== -->
+    <section class="wb-toolbar glass" aria-label="画板工具栏">
+      <div class="wb-toolbar__row wb-toolbar__row--tools">
+        <div class="wb-tool-group" role="toolbar" aria-label="绘图工具">
+          <button class="wb-tool wb-tool--active" data-tool="select" title="选择 / 移动 (V)" aria-label="选择">SELECT</button>
+          <button class="wb-tool" data-tool="pen" title="画笔 (P)" aria-label="画笔">PEN</button>
+          <button class="wb-tool" data-tool="marker" title="荧光笔 (H)" aria-label="荧光笔">MARKER</button>
+          <button class="wb-tool" data-tool="eraser" title="橡皮擦 (E)" aria-label="橡皮擦">ERASER</button>
+          <span class="wb-tool-sep"></span>
+          <button class="wb-tool" data-tool="line" title="直线 (L)" aria-label="直线">LINE</button>
+          <button class="wb-tool" data-tool="rect" title="矩形 (R)" aria-label="矩形">RECT</button>
+          <button class="wb-tool" data-tool="ellipse" title="椭圆 (O)" aria-label="椭圆">ELLIPSE</button>
+          <button class="wb-tool" data-tool="arrow" title="箭头 (A)" aria-label="箭头">ARROW</button>
+          <button class="wb-tool" data-tool="triangle" title="三角形" aria-label="三角形">TRIANGLE</button>
+          <button class="wb-tool" data-tool="diamond" title="菱形" aria-label="菱形">DIAMOND</button>
+          <span class="wb-tool-sep"></span>
+          <button class="wb-tool" data-tool="text" title="文字 (T)" aria-label="文字">TEXT</button>
+          <button class="wb-tool" data-tool="image" title="插入图片 (I)" aria-label="插入图片">IMAGE</button>
+          <button class="wb-tool" data-tool="laser" title="激光笔 (G)" aria-label="激光笔">LASER</button>
+          <button class="wb-tool" data-tool="hand" title="抓手 / 空格拖动平移" aria-label="抓手">HAND</button>
+        </div>
+      </div>
+
+      <div class="wb-toolbar__row wb-toolbar__row--props">
+        <div class="wb-prop wb-prop--colors">
+          <span class="wb-prop__label">颜色</span>
+          <div class="wb-swatches" aria-label="预设颜色">
+            <button class="wb-swatch" data-swatch="#1f2937" style="--sw:#1f2937" title="深灰"></button>
+            <button class="wb-swatch" data-swatch="#ef4444" style="--sw:#ef4444" title="红色"></button>
+            <button class="wb-swatch" data-swatch="#f97316" style="--sw:#f97316" title="橙色"></button>
+            <button class="wb-swatch" data-swatch="#facc15" style="--sw:#facc15" title="黄色"></button>
+            <button class="wb-swatch" data-swatch="#22c55e" style="--sw:#22c55e" title="绿色"></button>
+            <button class="wb-swatch" data-swatch="#06b6d4" style="--sw:#06b6d4" title="青色"></button>
+            <button class="wb-swatch" data-swatch="#3b82f6" style="--sw:#3b82f6" title="蓝色"></button>
+            <button class="wb-swatch" data-swatch="#8b5cf6" style="--sw:#8b5cf6" title="紫色"></button>
+          </div>
+          <label class="wb-color-input" title="自定义颜色">
+            <input type="color" id="wb-color" value="#1f2937" aria-label="自定义画笔颜色" />
+          </label>
+          <label class="wb-color-input" title="荧光笔颜色">
+            <input type="color" id="wb-marker-color" value="#facc15" aria-label="荧光笔颜色" />
+          </label>
+        </div>
+
+        <div class="wb-prop">
+          <label class="wb-prop__label" for="wb-width">笔触 <span id="wb-width-value">4</span></label>
+          <input type="range" id="wb-width" min="1" max="40" value="4" class="wb-range" />
+        </div>
+        <div class="wb-prop">
+          <label class="wb-prop__label" for="wb-marker-width">荧光笔 <span id="wb-marker-width-value">18</span></label>
+          <input type="range" id="wb-marker-width" min="6" max="80" value="18" class="wb-range" />
+        </div>
+        <div class="wb-prop">
+          <label class="wb-prop__label" for="wb-font-size">字号 <span id="wb-font-size-value">28</span></label>
+          <input type="range" id="wb-font-size" min="12" max="96" value="28" class="wb-range" />
+        </div>
+        <label class="wb-check"><input type="checkbox" id="wb-fill" /> 填充形状</label>
+      </div>
+
+      <div class="wb-toolbar__row wb-toolbar__row--actions">
+        <div class="wb-tool-group">
+          <button class="wb-btn wb-btn--pages" id="wb-toggle-pages" title="显示 / 隐藏页面栏">页面栏</button>
+          <button class="wb-btn" id="wb-undo" title="撤销 (Ctrl+Z)">撤销</button>
+          <button class="wb-btn" id="wb-redo" title="重做 (Ctrl+Shift+Z)">重做</button>
+          <button class="wb-btn wb-btn--danger" id="wb-clear" title="清空当前页面">清空</button>
+        </div>
+        <div class="wb-tool-group">
+          <label class="wb-check wb-check--strong"><input type="checkbox" id="wb-infinite" checked /> 无限画布</label>
+          <label class="wb-select-label">网格
+            <select id="wb-grid" class="wb-select">
+              <option value="none">无</option>
+              <option value="dots" selected>点阵</option>
+              <option value="lines">网格线</option>
+            </select>
+          </label>
+          <label class="wb-select-label">底色
+            <select id="wb-bg" class="wb-select">
+              <option value="#ffffff" selected>白色</option>
+              <option value="#fdf6e3">米黄</option>
+              <option value="#e8f5e9">浅绿</option>
+              <option value="#1e293b">深色</option>
+            </select>
+          </label>
+          <label class="wb-check"><input type="checkbox" id="wb-export-grid" checked /> 导出网格</label>
+        </div>
+        <div class="wb-tool-group wb-tool-group--end">
+          <button class="wb-btn" id="wb-fit" title="适应内容 (Ctrl+0)">适应</button>
+          <button class="wb-btn wb-btn--icon" id="wb-zoom-out" title="缩小">缩小</button>
+          <span class="wb-zoom-value" id="wb-zoom-value">100%</span>
+          <button class="wb-btn wb-btn--icon" id="wb-zoom-in" title="放大">放大</button>
+          <button class="wb-btn wb-btn--icon" id="wb-help-btn" title="快捷键帮助">帮助</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 主体：页面栏 + 画布 ========== -->
+    <div class="wb-body">
+      <aside class="wb-pages glass" aria-label="页面管理">
+        <div class="wb-pages__head">
+          <span class="wb-pages__title">页面</span>
+          <div class="wb-pages__actions">
+            <button class="wb-icon-btn" id="wb-page-add" title="新增页面" aria-label="新增页面">＋</button>
+            <button class="wb-icon-btn" id="wb-page-dup" title="复制当前页" aria-label="复制当前页">复制</button>
+            <button class="wb-icon-btn" id="wb-page-up" title="上移页面" aria-label="上移页面">↑</button>
+            <button class="wb-icon-btn" id="wb-page-down" title="下移页面" aria-label="下移页面">↓</button>
+          </div>
+        </div>
+        <div class="wb-pages__list" id="wb-pages-list"></div>
+        <div class="wb-pages__foot">
+          <div class="wb-file-group">
+            <button class="wb-btn wb-btn--sm" id="wb-save-project" title="保存为 JSON 工程文件">保存工程</button>
+            <button class="wb-btn wb-btn--sm" id="wb-open-project" title="打开 JSON 工程文件">打开工程</button>
+          </div>
+          <div class="wb-file-group">
+            <button class="wb-btn wb-btn--sm" id="wb-export-png" title="导出当前页 PNG">导出 PNG</button>
+            <button class="wb-btn wb-btn--sm" id="wb-export-zip" title="导出全部页 PNG 压缩包">全部 PNG</button>
+            <button class="wb-btn wb-btn--sm wb-btn--primary" id="wb-export-pdf" title="导出全部页 PDF">导出 PDF</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="wb-stage" id="wb-stage" data-tool="pen">
+        <canvas id="wb-canvas" aria-label="绘图画布"></canvas>
+        <textarea id="wb-text-editor" class="wb-text-editor" hidden spellcheck="false" placeholder="输入文字…"></textarea>
+        <div class="wb-stage__tip">滚轮平移 · Ctrl+滚轮缩放 · 空格拖动 · 双指缩放</div>
+      </div>
+    </div>
+
+    <!-- ========== 底部状态栏 ========== -->
+    <footer class="wb-statusbar">
+      <span id="wb-status">就绪</span>
+      <span class="wb-statusbar__right">
+        <span id="wb-save-status">就绪</span>
+        <span class="wb-statusbar__sep"></span>
+        <span>数据保存在本机浏览器</span>
+      </span>
+    </footer>
+  </main>
+
+  <input type="file" id="wb-image-input" accept="image/*" hidden />
+  <input type="file" id="wb-project-input" accept="application/json,.json" hidden />
+
+  <!-- 确认弹窗 -->
+  <div class="wb-modal" id="wb-confirm-modal" hidden>
+    <div class="wb-modal__box glass">
+      <h3 id="wb-confirm-title">确认操作</h3>
+      <p id="wb-confirm-text"></p>
+      <div class="wb-modal__actions">
+        <button class="wb-btn" data-close-modal>取消</button>
+        <button class="wb-btn wb-btn--danger" id="wb-confirm-ok">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 帮助弹窗 -->
+  <div class="wb-modal" id="wb-help-modal" hidden>
+    <div class="wb-modal__box wb-modal__box--wide glass">
+      <div class="wb-modal__head">
+        <h3>画板使用说明</h3>
+        <button class="wb-icon-btn" id="wb-help-close" aria-label="关闭">关闭</button>
+      </div>
+      <div class="wb-help__grid">
+        <section>
+          <h4>工具快捷键</h4>
+          <ul>
+            <li><kbd>V</kbd> 选择 / 移动 / 缩放</li>
+            <li><kbd>P</kbd> 画笔</li>
+            <li><kbd>H</kbd> 荧光笔</li>
+            <li><kbd>E</kbd> 橡皮擦</li>
+            <li><kbd>L</kbd> 直线　<kbd>R</kbd> 矩形</li>
+            <li><kbd>O</kbd> 椭圆　<kbd>A</kbd> 箭头</li>
+            <li><kbd>T</kbd> 文字　<kbd>I</kbd> 图片</li>
+            <li><kbd>G</kbd> 激光笔</li>
+          </ul>
+        </section>
+        <section>
+          <h4>画布操作</h4>
+          <ul>
+            <li>滚轮：平移画布</li>
+            <li>Ctrl + 滚轮：以指针为中心缩放</li>
+            <li>空格 + 拖动：抓手平移</li>
+            <li>双指：捏合缩放 / 平移</li>
+            <li>Shift + 绘制：正方形 / 正圆 / 45° 直线</li>
+            <li>双击文字：编辑内容（Ctrl+Enter 完成）</li>
+          </ul>
+        </section>
+        <section>
+          <h4>编辑快捷键</h4>
+          <ul>
+            <li><kbd>Ctrl+Z</kbd> 撤销　<kbd>Ctrl+Y</kbd> 重做</li>
+            <li><kbd>Ctrl+A</kbd> 全选　<kbd>Ctrl+D</kbd> 复制</li>
+            <li><kbd>Delete</kbd> 删除选中</li>
+            <li>方向键：微移（Shift 加速）</li>
+            <li><kbd>Ctrl+0</kbd> 适应内容</li>
+            <li><kbd>Ctrl+S</kbd> 保存工程文件</li>
+          </ul>
+        </section>
+        <section>
+          <h4>关于无限画布</h4>
+          <ul>
+            <li>开启后画布无边界，可任意平移、缩放</li>
+            <li>关闭后回到固定页面（1600×900）</li>
+            <li>导出 PNG 时自动按内容裁剪留白</li>
+            <li>PDF 导出包含全部页面</li>
+            <li>内容自动保存在本机浏览器</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
