@@ -6,20 +6,30 @@
   <meta name="description" content="在线画板与草稿本：画笔、荧光笔、形状、文字、图片、无限画布、多页管理，本地保存" />
   <title>画板 - 网页工具箱</title>
   <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
-  <script type="module" crossorigin src="/local-toolbox/assets/whiteboard-DpKgsKTg.js"></script>
+  <script type="module" crossorigin src="/local-toolbox/assets/whiteboard-DE5mOruQ.js"></script>
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/rolldown-runtime-DAXXjFlN.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/preload-helper-CHq0b4Vy.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
   <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
-  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/whiteboard-B9ELQF1A.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/whiteboard-CkrCk_2K.css">
 </head>
 <body class="shell-whiteboard">
   <main class="wb-app">
     <!-- ========== 顶部工具栏 ========== -->
     <section class="wb-toolbar glass" aria-label="画板工具栏">
+      <!-- 收起态：只留当前工具、撤销/重做与展开入口，把高度让给画布 -->
+      <div class="wb-toolbar__mini" id="wb-toolbar-mini" hidden>
+        <button class="wb-icon-btn" id="wb-mini-expand" title="展开工具栏" aria-label="展开工具栏">展开</button>
+        <button class="wb-icon-btn wb-btn--pages" id="wb-mini-pages" title="显示 / 隐藏页面栏" aria-label="页面栏">页面</button>
+        <span class="wb-mini__current" id="wb-mini-current" title="当前工具">画笔</span>
+        <button class="wb-icon-btn" id="wb-mini-undo" title="撤销 (Ctrl+Z)" aria-label="撤销">撤销</button>
+        <button class="wb-icon-btn" id="wb-mini-redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做">重做</button>
+      </div>
+
       <div class="wb-toolbar__row wb-toolbar__row--tools">
+        <button class="wb-icon-btn wb-toolbar__collapse" id="wb-toolbar-collapse" title="收起工具栏" aria-label="收起工具栏">收起</button>
         <div class="wb-tool-group" role="toolbar" aria-label="绘图工具">
           <button class="wb-tool wb-tool--active" data-tool="select" title="选择 / 移动 (V)" aria-label="选择">SELECT</button>
           <button class="wb-tool" data-tool="pen" title="画笔 (P)" aria-label="画笔">PEN</button>
