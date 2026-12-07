@@ -6,26 +6,34 @@
   <meta name="description" content="在线画板与草稿本：画笔、荧光笔、形状、文字、图片、无限画布、多页管理，本地保存" />
   <title>画板 - 网页工具箱</title>
   <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
-  <script type="module" crossorigin src="/local-toolbox/assets/whiteboard-DE5mOruQ.js"></script>
+  <script type="module" crossorigin src="/local-toolbox/assets/whiteboard-KiiuC_Ay.js"></script>
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/rolldown-runtime-DAXXjFlN.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/preload-helper-CHq0b4Vy.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
   <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
-  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/whiteboard-CkrCk_2K.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/whiteboard-BxQMxbpb.css">
 </head>
 <body class="shell-whiteboard">
   <main class="wb-app">
     <!-- ========== 顶部工具栏 ========== -->
     <section class="wb-toolbar glass" aria-label="画板工具栏">
-      <!-- 收起态：只留当前工具、撤销/重做与展开入口，把高度让给画布 -->
+      <!-- 收起态：紧凑常用工具栏（类似 PS 的折叠工具条），把高度让给画布 -->
       <div class="wb-toolbar__mini" id="wb-toolbar-mini" hidden>
-        <button class="wb-icon-btn" id="wb-mini-expand" title="展开工具栏" aria-label="展开工具栏">展开</button>
+        <button class="wb-icon-btn" id="wb-mini-expand" title="展开全部工具" aria-label="展开工具栏">展开</button>
+        <span class="wb-mini__sep"></span>
+        <!-- 常用工具由 JS 注入图标按钮，点击即切换，无需展开 -->
+        <div class="wb-mini__tools" id="wb-mini-tools" role="toolbar" aria-label="常用工具"></div>
+        <span class="wb-mini__sep"></span>
+        <button class="wb-icon-btn" id="wb-mini-page-prev" title="上一页" aria-label="上一页">上一页</button>
+        <span class="wb-mini__page" id="wb-mini-page">1 / 1</span>
+        <button class="wb-icon-btn" id="wb-mini-page-next" title="下一页" aria-label="下一页">下一页</button>
         <button class="wb-icon-btn wb-btn--pages" id="wb-mini-pages" title="显示 / 隐藏页面栏" aria-label="页面栏">页面</button>
-        <span class="wb-mini__current" id="wb-mini-current" title="当前工具">画笔</span>
+        <span class="wb-mini__spacer"></span>
         <button class="wb-icon-btn" id="wb-mini-undo" title="撤销 (Ctrl+Z)" aria-label="撤销">撤销</button>
         <button class="wb-icon-btn" id="wb-mini-redo" title="重做 (Ctrl+Shift+Z)" aria-label="重做">重做</button>
+        <button class="wb-icon-btn" id="wb-mini-fullscreen" title="全屏 / 退出全屏" aria-label="全屏">全屏</button>
       </div>
 
       <div class="wb-toolbar__row wb-toolbar__row--tools">
@@ -117,6 +125,7 @@
           <button class="wb-btn wb-btn--icon" id="wb-zoom-out" title="缩小">缩小</button>
           <span class="wb-zoom-value" id="wb-zoom-value">100%</span>
           <button class="wb-btn wb-btn--icon" id="wb-zoom-in" title="放大">放大</button>
+          <button class="wb-btn wb-btn--icon" id="wb-fullscreen" title="全屏 / 退出全屏">全屏</button>
           <button class="wb-btn wb-btn--icon" id="wb-help-btn" title="快捷键帮助">帮助</button>
         </div>
       </div>
