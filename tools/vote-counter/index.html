@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="唱票器 —— 团队投票计数与表决统计工具，候选人管理、实时排名、撤销重做、演示模式，本地运行数据不上传" />
+  <title>唱票器 - 网页工具箱</title>
+  <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
+  <script type="module" crossorigin src="/local-toolbox/assets/vote-counter-CsAl6Nqq.js"></script>
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
+  <link rel="modulepreload" crossorigin href="/local-toolbox/assets/clipboard-C24IsV_E.js">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/vote-counter-GKPO3c7g.css">
+</head>
+<body>
+  <main class="tool-container vc-app">
+    <!-- 统计概览 -->
+    <section class="vc-stats glass" aria-label="投票统计">
+      <div class="vc-stat vc-stat--main">
+        <span class="vc-stat__num" id="vc-total">0</span>
+        <span class="vc-stat__label">已唱票数</span>
+      </div>
+      <div class="vc-stat">
+        <span class="vc-stat__num vc-stat__num--sm" id="vc-candidate-count">0</span>
+        <span class="vc-stat__label">候选人</span>
+      </div>
+      <div class="vc-stat">
+        <span class="vc-stat__num vc-stat__num--sm vc-stat__leader" id="vc-leader">—</span>
+        <span class="vc-stat__label">当前领先</span>
+      </div>
+      <label class="vc-expected">
+        <span>应到总数</span>
+        <input type="number" id="vc-expected" min="0" max="999999" value="0" aria-label="应到总数" />
+        <span class="vc-turnout" id="vc-turnout" title="投票率">—</span>
+      </label>
+    </section>
+
+    <!-- 进度条 -->
+    <div class="vc-progress" id="vc-progress-wrap" hidden aria-label="投票进度">
+      <div class="vc-progress__fill" id="vc-progress-fill"></div>
+      <span class="vc-progress__text" id="vc-progress-text">0 / 0</span>
+    </div>
+
+    <!-- 候选人舞台 -->
+    <section class="vc-stage glass" id="vc-stage" aria-label="候选人计票区">
+      <div class="vc-empty" id="vc-empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <p class="vc-empty__title">还没有候选人</p>
+        <p class="vc-empty__hint">点击「管理候选人」添加后即可开始唱票</p>
+      </div>
+      <div class="vc-candidates" id="vc-candidates" hidden></div>
+    </section>
+
+    <!-- 操作栏 -->
+    <section class="vc-actions glass" aria-label="操作">
+      <div class="vc-actions__left">
+        <button class="btn btn-secondary btn-sm" id="vc-undo-btn" type="button" title="撤销 (Ctrl+Z)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v6h6"/><path d="M3.5 13a9 9 0 1 0 2.1-6.4L3 9"/></svg>
+          <span>撤销</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="vc-redo-btn" type="button" title="重做 (Ctrl+Shift+Z)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 7v6h-6"/><path d="M20.5 13a9 9 0 1 1-2.1-6.4L21 9"/></svg>
+          <span>重做</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="vc-invalid-btn" type="button" title="记一张无效票 (I)">无效票</button>
+        <button class="btn btn-secondary btn-sm" id="vc-abstain-btn" type="button" title="记一张弃权票 (B)">弃权票</button>
+      </div>
+      <div class="vc-actions__right">
+        <button class="btn btn-secondary btn-sm" id="vc-manage-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.97 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.97a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.03 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.03A1.7 1.7 0 0 0 20.96 10H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          <span>管理候选人</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="vc-results-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          <span>结果榜</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="vc-sound-btn" type="button" aria-pressed="false" title="切换计票音效">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
+          <span>音效</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="vc-presentation-btn" type="button" aria-pressed="false" title="演示模式：放大显示">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>演示模式</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 快捷键提示 -->
+    <p class="vc-hint">点击候选人卡片计票；按 <kbd>1</kbd>–<kbd>9</kbd> 快速给卡片上标注对应数字的候选人投票（编号固定，不随排名变化），<kbd>Ctrl</kbd>+<kbd>Z</kbd> 撤销，<kbd>I</kbd> 无效票，<kbd>B</kbd> 弃权票。数据自动保存在本机浏览器。</p>
+
+    <!-- 唱票记录 -->
+    <section class="vc-records glass" id="vc-records-wrap" hidden aria-label="唱票记录">
+      <div class="vc-records__head">
+        <h2>唱票记录</h2>
+        <button class="btn btn-secondary btn-sm" id="vc-clear-records" type="button">清空记录</button>
+      </div>
+      <div class="vc-records__list" id="vc-records"></div>
+    </section>
+  </main>
+
+  <!-- 候选人管理弹窗 -->
+  <div class="vc-modal" id="vc-manage-modal" hidden>
+    <div class="vc-modal__box glass" role="dialog" aria-modal="true" aria-labelledby="vc-manage-title">
+      <div class="vc-modal__head">
+        <h2 id="vc-manage-title">管理候选人</h2>
+        <button class="vc-icon-btn" id="vc-manage-close" type="button" aria-label="关闭">关闭</button>
+      </div>
+      <div class="vc-manage">
+        <div class="vc-manage__add">
+          <input type="text" id="vc-new-name" maxlength="40" placeholder="输入候选人名称，回车添加" aria-label="候选人名称" />
+          <button class="btn btn-primary btn-sm" id="vc-add-btn" type="button">添加</button>
+        </div>
+        <label class="vc-manage__label" for="vc-batch">批量录入（每行一个）</label>
+        <textarea id="vc-batch" rows="5" placeholder="张三&#10;李四&#10;王五" aria-label="批量录入候选人"></textarea>
+        <button class="btn btn-secondary btn-sm" id="vc-batch-btn" type="button">批量添加</button>
+        <div class="vc-manage__list" id="vc-manage-list"></div>
+        <div class="vc-manage__foot">
+          <button class="btn btn-secondary btn-sm" id="vc-reset-votes" type="button">票数清零</button>
+          <button class="btn btn-danger btn-sm" id="vc-clear-all" type="button">全部清空</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果榜弹窗 -->
+  <div class="vc-modal" id="vc-results-modal" hidden>
+    <div class="vc-modal__box glass" role="dialog" aria-modal="true" aria-labelledby="vc-results-title">
+      <div class="vc-modal__head">
+        <h2 id="vc-results-title">结果榜</h2>
+        <button class="vc-icon-btn" id="vc-results-close" type="button" aria-label="关闭">关闭</button>
+      </div>
+      <div class="vc-results__summary" id="vc-results-summary"></div>
+      <div class="vc-results__list" id="vc-results-list"></div>
+      <div class="vc-modal__foot">
+        <button class="btn btn-secondary btn-sm" id="vc-export-csv" type="button">导出 CSV</button>
+        <button class="btn btn-secondary btn-sm" id="vc-export-json" type="button">导出 JSON</button>
+        <button class="btn btn-primary btn-sm" id="vc-copy-results" type="button">复制结果</button>
+      </div>
+    </div>
+  </div>
+
+<style>.site-build-version{display:block;width:max-content;max-width:calc(100% - 16px);margin:0 auto 10px;padding:2px 7px;border-radius:999px;background:rgba(15,23,42,.55);color:#e2e8f0;font:10px/1.5 var(--font-mono,monospace);letter-spacing:.02em;opacity:.72;text-align:center}.site-build-version:hover{opacity:1}</style><div class="site-build-version" title="构建版本 9d7a656">build 9d7a656</div></body>
+</html>
