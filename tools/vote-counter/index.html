@@ -6,13 +6,13 @@
   <meta name="description" content="矩阵唱票器 —— 候选人 × 四等级评议计票，键盘听写录入、每10张强制核对、逐人公布、离线可用，数据不上传" />
   <title>矩阵唱票器 - 网页工具箱</title>
   <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
-  <script type="module" crossorigin src="/local-toolbox/assets/vote-counter-DnY-xPzM.js"></script>
+  <script type="module" crossorigin src="/local-toolbox/assets/vote-counter-DWM-85Vg.js"></script>
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/clipboard-C24IsV_E.js">
   <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
-  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/vote-counter-UkPvAtrL.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/vote-counter-CGPMtk72.css">
 </head>
 <body>
   <main class="tool-container vc-app">
@@ -84,6 +84,7 @@
       <div class="vc-actions__left">
         <button class="btn btn-primary btn-sm" id="vc-start-btn" type="button">开始新一张票</button>
         <button class="btn btn-primary btn-sm" id="vc-submit-btn" type="button" disabled>提交整张票 (Enter)</button>
+        <button class="btn btn-secondary btn-sm" id="vc-back-btn" type="button" disabled>撤销一项 (⌫)</button>
         <button class="btn btn-secondary btn-sm" id="vc-invalid-btn" type="button" disabled>整票无效</button>
         <button class="btn btn-secondary btn-sm" id="vc-cancel-btn" type="button" disabled>取消当前票</button>
         <button class="btn btn-secondary btn-sm" id="vc-undo-btn" type="button" disabled>撤销整票</button>
@@ -100,7 +101,7 @@
       </div>
     </section>
 
-    <p class="vc-hint">键盘听写：<kbd>1</kbd>–<kbd>4</kbd> 选等级并自动跳下一人，<kbd>5</kbd> 废行，<kbd>0</kbd> 弃权，<kbd>Backspace</kbd> 回退，<kbd>Enter</kbd> 提交整票。撤销/重做以整张票为单位。数据仅保存在本机浏览器。</p>
+    <p class="vc-hint">键盘听写：<kbd>1</kbd>–<kbd>4</kbd> 选等级并自动跳下一人，<kbd>5</kbd> 废行，<kbd>0</kbd> 弃权，<kbd>Enter</kbd> 提交整票。选错某项：点该行右侧「撤」，或按 <kbd>Backspace</kbd> 回退上一项，也可点「撤销一项」按钮。撤销/重做整票用下方按钮。数据仅保存在本机浏览器。</p>
 
     <section class="vc-rank glass" id="vc-rank-area" hidden>
       <h2>当前排名（唱票时可关闭）</h2>
@@ -132,5 +133,5 @@
     </section>
   </main>
 
-<style>.site-build-version{display:block;width:max-content;max-width:calc(100% - 16px);margin:0 auto 10px;padding:2px 7px;border-radius:999px;background:rgba(15,23,42,.55);color:#e2e8f0;font:10px/1.5 var(--font-mono,monospace);letter-spacing:.02em;opacity:.72;text-align:center}.site-build-version:hover{opacity:1}</style><div class="site-build-version" title="构建版本 d35e5a0">build d35e5a0</div></body>
+<style>.site-build-version{display:block;width:max-content;max-width:calc(100% - 16px);margin:0 auto 10px;padding:2px 7px;border-radius:999px;background:rgba(15,23,42,.55);color:#e2e8f0;font:10px/1.5 var(--font-mono,monospace);letter-spacing:.02em;opacity:.72;text-align:center}.site-build-version:hover{opacity:1}</style><div class="site-build-version" title="构建版本 df2d887">build df2d887</div></body>
 </html>
