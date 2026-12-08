@@ -6,13 +6,13 @@
   <meta name="description" content="矩阵唱票器 —— 候选人 × 四等级评议计票，键盘听写录入、每10张强制核对、逐人公布、离线可用，数据不上传" />
   <title>矩阵唱票器 - 网页工具箱</title>
   <link rel="icon" type="image/svg+xml" href="/local-toolbox/favicon.svg" />
-  <script type="module" crossorigin src="/local-toolbox/assets/vote-counter-DzBrk8jB.js"></script>
+  <script type="module" crossorigin src="/local-toolbox/assets/vote-counter-DnY-xPzM.js"></script>
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/common-CA3EqM3N.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/toast-C63kdhUO.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/download-CylBT3IK.js">
   <link rel="modulepreload" crossorigin href="/local-toolbox/assets/clipboard-C24IsV_E.js">
   <link rel="stylesheet" crossorigin href="/local-toolbox/assets/common-JEQ5WO6Y.css">
-  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/vote-counter-dWvrHsLG.css">
+  <link rel="stylesheet" crossorigin href="/local-toolbox/assets/vote-counter-UkPvAtrL.css">
 </head>
 <body>
   <main class="tool-container vc-app">
@@ -21,7 +21,6 @@
       <div class="vc-top__stat"><span class="vc-top__num vc-top__num--sm" id="vc-tally-display">0 / 48</span><span class="vc-top__label">有效 / 应到</span></div>
       <span class="vc-mode-tag" id="vc-mode-tag">正式唱票</span>
       <span class="vc-countdown" id="vc-countdown" hidden></span>
-      <span class="vc-check-progress" id="vc-check-progress"></span>
     </section>
 
     <section class="vc-setup glass" id="vc-setup">
@@ -57,7 +56,6 @@
               <label>收回<input type="number" id="vc-t-collected" min="0" value="0" /></label>
             </div>
             <div class="vc-tally-result">有效票 <strong id="vc-t-valid">0</strong> · 整票无效 <strong id="vc-t-invalid">0</strong></div>
-            <label class="vc-inline">每几张核对一次<input type="number" id="vc-check-every" min="0" value="10" /></label>
           </div>
         </div>
       </div>
@@ -87,6 +85,7 @@
         <button class="btn btn-primary btn-sm" id="vc-start-btn" type="button">开始新一张票</button>
         <button class="btn btn-primary btn-sm" id="vc-submit-btn" type="button" disabled>提交整张票 (Enter)</button>
         <button class="btn btn-secondary btn-sm" id="vc-invalid-btn" type="button" disabled>整票无效</button>
+        <button class="btn btn-secondary btn-sm" id="vc-cancel-btn" type="button" disabled>取消当前票</button>
         <button class="btn btn-secondary btn-sm" id="vc-undo-btn" type="button" disabled>撤销整票</button>
         <button class="btn btn-secondary btn-sm" id="vc-redo-btn" type="button" disabled>重做整票</button>
       </div>
@@ -122,18 +121,16 @@
       </div>
       <div class="vc-reveal" id="vc-reveal"></div>
     </section>
+
+    <!-- 票面回溯：每张票的完整内容留档，匿名但可逐张核对 -->
+    <section class="vc-archive glass">
+      <div class="vc-archive__head">
+        <h2>票面回溯 <span id="vc-archive-count">0</span> 张</h2>
+        <span class="vc-archive__note">每张票的 15 项评级逐张留档；点击票号展开查看 / 修正。数据仅存本机。</span>
+      </div>
+      <div class="vc-archive__list" id="vc-archive-list"></div>
+    </section>
   </main>
 
-  <div class="vc-modal" id="vc-check-modal" hidden>
-    <div class="vc-modal__box glass" role="dialog" aria-modal="true" aria-labelledby="vc-check-title">
-      <div class="vc-modal__head"><h2 id="vc-check-title">第 <span id="vc-check-count">10</span> 张 · 强制核对</h2></div>
-      <p class="vc-check-status" id="vc-check-status"></p>
-      <div class="vc-check-problems" id="vc-check-problems" hidden></div>
-      <div class="vc-modal__foot">
-        <button class="btn btn-primary btn-sm" id="vc-check-close" type="button">已核对，继续唱票</button>
-      </div>
-    </div>
-  </div>
-
-<style>.site-build-version{display:block;width:max-content;max-width:calc(100% - 16px);margin:0 auto 10px;padding:2px 7px;border-radius:999px;background:rgba(15,23,42,.55);color:#e2e8f0;font:10px/1.5 var(--font-mono,monospace);letter-spacing:.02em;opacity:.72;text-align:center}.site-build-version:hover{opacity:1}</style><div class="site-build-version" title="构建版本 47441c8">build 47441c8</div></body>
+<style>.site-build-version{display:block;width:max-content;max-width:calc(100% - 16px);margin:0 auto 10px;padding:2px 7px;border-radius:999px;background:rgba(15,23,42,.55);color:#e2e8f0;font:10px/1.5 var(--font-mono,monospace);letter-spacing:.02em;opacity:.72;text-align:center}.site-build-version:hover{opacity:1}</style><div class="site-build-version" title="构建版本 d35e5a0">build d35e5a0</div></body>
 </html>
